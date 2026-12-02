@@ -887,12 +887,8 @@ class RemoteInputHandler {
                 if NSWorkspace.shared.frontmostApplication?.bundleIdentifier == codex {
                     // Keep the current Codex window and its active composer (including side chat).
                     _ = effects.focusBottomTextArea(bundleIdentifier: codex)
-                } else if !tvSiriChordActive {
-                    _ = effects.activateApplication(bundleIdentifier: codex)
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                        _ = effects.focusBottomTextArea(bundleIdentifier: codex)
-                    }
                 }
+                rmDebug("🗣 Siri → voice in frontmost app \(NSWorkspace.shared.frontmostApplication?.bundleIdentifier ?? "<unknown>")")
             }
             pushToTalkPending.removeValue(forKey: buttonName)?.cancel()   // supersede any stale pending
             let work = DispatchWorkItem { [weak self] in

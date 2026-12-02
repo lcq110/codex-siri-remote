@@ -48,7 +48,7 @@
    (cd app && ./build.sh && ./create_app_bundle.sh)
    ```
 
-   用新生成的 `app/HyperVibe.app` 更新 `/Applications/HyperVibe.app`。从其他应用按下 Siri 时，它会激活 Codex 并聚焦输入框；Codex 已在前台时，它保留当前窗口及已聚焦的输入框，包括应用内侧边聊天。
+   用新生成的 `app/HyperVibe.app` 更新 `/Applications/HyperVibe.app`。在任意应用点入输入框，按住 Siri 说话，文字进入当前应用。Codex 已在前台时，它保留当前窗口及已聚焦的输入框，包括应用内侧边聊天。
 5. 本机 A2854 的语音通知句柄为 `0x0036`；语音解析器现同时接受 `0x0035` 与 `0x0036`。源码构建 router 需要静态 libopus：
 
    ```sh

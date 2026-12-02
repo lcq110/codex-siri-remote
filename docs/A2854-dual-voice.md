@@ -1,6 +1,6 @@
 # A2854 在 VocoType 与微信输入法之间切换
 
-单独长按 Siri 会切到 Codex，并用当前选中的语音输入方案转写；短按删除光标前一个词。在其他应用先按住 TV、再按住 Siri 说话，文字进入当前应用的输入框；先松 Siri 停止，再松 TV。TV 单击发送、双击中断的原有动作保留。在 Codex 中按住 Play/Pause 至少 0.5 秒再松开，切换 VocoType 与微信输入法；Play/Pause 短按仍显示或隐藏边栏。返回键和圆盘映射相同。
+在任意应用点入输入框，直接长按 Siri 说话，松开后用当前选中的语音方案转写到该输入框；短按删除光标前一个词。TV+Siri 组合键仍可使用：先按住 TV，再按住 Siri 说话，先松 Siri 停止，再松 TV。TV 单击发送、双击中断的原有动作保留。在 Codex 中按住 Play/Pause 至少 0.5 秒再松开，切换 VocoType 与微信输入法；Play/Pause 短按仍显示或隐藏边栏。返回键和圆盘映射相同。
 
 两套方案都使用系统音频设备 `Siri Remote Mic`。先按 [A2854 遥控器麦克风配置](A2854-vocotype-setup.md)装好 HyperVibe、HAL、采集服务与 VocoType。
 
@@ -12,7 +12,7 @@
 2. 在「系统设置 → 隐私与安全性 → 设备控制和数据访问」中，给微信输入法开启辅助功能权限。回到微信输入法的「语音输入」设置，启用「启动语音输入」；键盘备用热键可保留 **Fn+空格**，「按住说话」保留 Fn。
 3. 将该页底部「麦克风」选为 **Siri Remote Mic**。VocoType 也继续使用这个输入设备，其 **Backslash** 热键不变。
 
-微信输入法模式中，HyperVibe 在 Siri 长按时按住 Fn，松开 Siri 时释放 Fn，调用微信输入法的「按住说话」。VocoType 模式在 Siri 长按的开始和结束时各发送一次 Backslash。一次 Siri 长按只触发选中的方案。TV+Siri 使用同一语音方案，但保留当前应用前台和当前输入焦点；遥控器真实麦克风仍需要按住实体 Siri 键。
+微信输入法模式中，HyperVibe 在 Siri 长按时按住 Fn，松开 Siri 时释放 Fn，调用微信输入法的「按住说话」。VocoType 模式在 Siri 长按的开始和结束时各发送一次 Backslash。一次 Siri 长按只触发选中的方案。单独 Siri 和 TV+Siri 都保留当前应用前台和当前输入焦点；遥控器真实麦克风需要按住实体 Siri 键。
 
 ## 安装切换配置
 
@@ -39,7 +39,7 @@ HyperVibe 会热加载 `config.jsonc`。Play/Pause 长按切换只在 Codex 前�
 2. 在 Codex 按住 Play/Pause 至少 0.5 秒并松开；确认 `voice-engine` 为 `wetype`。
 3. 再次按住 Siri 说话，确认微信输入法的语音窗口出现、松开后文字落在当前输入框。
 4. Siri 短按删除词、Play/Pause 短按切换边栏。再次长按 Play/Pause，确认回到 `vocotype` 并复测 Siri 长按。
-5. 在其他应用点入输入框，按住 TV 再长按 Siri 说话，确认文字落在该应用且没有切回 Codex。分别在两种语音模式验收；再单独长按 Siri，确认原有切回 Codex 的动作仍有效。
+5. 在其他应用点入输入框，单独长按 Siri 说话，确认文字落在该应用、应用保持前台、文字没有自动发送。分别在两种语音模式验收，再复测 TV+Siri 组合键。
 
 ## 返回键 App 选择器
 
@@ -61,3 +61,11 @@ HyperVibe 会热加载 `config.jsonc`。Play/Pause 长按切换只在 Codex 前�
 - 首次实体测试确认选择器出现，但方向环左右不能改变选中项；日志确认按键已收到。已将选择器内的方向键事件改为保持 Command 的 Tab／Shift+Tab，并重新构建、安装。
 - **实机验收未完成**：左右选择的修复效果、中心确认、取消、短按往返、新中央语音切换提示和其他功能回归，仍需逐项确认。
 - 安装前的应用与配置备份在 `~/.config/siriremote/backups/2026-10-02-before-app-switcher/`；此前语音提示改动的配置备份在 `~/.config/siriremote/backups/2026-10-02-voice-switch-feedback/`。
+
+### 2026-12-02 单独 Siri 全局输入
+
+单独按住 Siri 现在向当前 App 的输入框输入语音。该改动同时用于微信和 VocoType 模式；Codex 已在前台时继续保留当前窗口和已聚焦的输入框，TV+Siri 组合键继续可用。
+
+新版已构建、签名并安装到 `/Applications/HyperVibe.app`。重新授权后，日志确认输入监控已授予、HID 打开成功、媒体键事件监听已安装。实机日志已记录 Claude 前台的单独 Siri 按键与采集服务启动，期间未观察到 Codex 激活；文字落点和自动发送情况仍待用户确认。
+
+本次安装前的应用与配置备份在 `~/.config/siriremote/backups/2026-12-02-global-siri-140931/`。
